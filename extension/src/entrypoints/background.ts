@@ -6,8 +6,10 @@ import { clearGranted, onNotificationClicked, refreshBadge } from "../lib/permis
 import { getState, type BackgroundRequest } from "../lib/state.ts";
 
 export default defineBackground(() => {
-  // Listeners are registered synchronously at startup, as MV3 requires for events to wake the worker.
-  trackNetwork();
+  // Listeners are registered synchronously at startup, as MV3 requires for events to wake the worker. The
+  // webRequest ones are the exception: they only matter while a crawl keeps the worker awake, and are added
+  // once a site is allowed (trackNetwork).
+  void trackNetwork();
 
   chrome.tabs.onRemoved.addListener((tabId) => {
     onTabRemoved(tabId);
@@ -18,6 +20,7 @@ export default defineBackground(() => {
 
   // A site was allowed (popup, grant page or Chrome's own settings): a crawl waiting for it can go on.
   chrome.permissions.onAdded.addListener((p) => {
+    void trackNetwork();
     const hosts = new Set((p.origins ?? []).map((pattern) => /^[a-z*]+:\/\/(?:\*\.)?([^/]+)\//.exec(pattern)?.[1]));
     // All sites: "*" isn't a site — tell the servers about every site a crawl is waiting for instead.
     const allSites = hosts.delete("*");

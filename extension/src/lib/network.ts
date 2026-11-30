@@ -21,7 +21,19 @@ function of(tabId: number): TabTraffic {
   return t;
 }
 
-export function trackNetwork() {
+let tracking = false;
+
+/**
+ * Starts watching requests once the extension may access at least one site. Chrome logs "You need to request
+ * host permissions…" on the Errors page when webRequest listeners are added with none (a fresh install), so
+ * until then this waits; background.ts calls it again whenever a site is allowed. Crawls need a site's
+ * permission before they load it, so nothing is missed. No-op after the first registration.
+ */
+export async function trackNetwork() {
+  if (tracking) return;
+  const { origins = [] } = await chrome.permissions.getAll();
+  if (tracking || !origins.some((o) => /^(https?|\*):/.test(o))) return;
+  tracking = true;
   const filter: chrome.webRequest.RequestFilter = { urls: ["http://*/*", "https://*/*"] };
   chrome.webRequest.onBeforeRequest.addListener((d) => {
     if (d.tabId < 0) return;
