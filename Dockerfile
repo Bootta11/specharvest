@@ -42,7 +42,7 @@ RUN --mount=type=secret,id=bundle_key,required=false \
   # LanceDB's Linux binary ships with debug symbols (~390 MB -> ~255 MB stripped).
   && strip --strip-unneeded node_modules/@lancedb/lancedb-linux-*/*.node
 
-FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:675c532423b908f9e56f9d60a4e62309b63cd2a3175acb90a46b96f7ee68e121
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe
 WORKDIR /app
 ARG GIT_SHA=""
 ENV NODE_ENV=production \
