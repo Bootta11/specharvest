@@ -17,12 +17,12 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
-    "@types/chrome": "^0.3.8",
-    "@types/react": "^19.3.3",
+    "@types/chrome": "^0.3.10",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@wxt-dev/module-react": "^1.2.2",
     "tailwindcss": "^4.3.3",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "wxt": "^0.21.5"
   }
 }
